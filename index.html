@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThermoShift | Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!--MODE SWITCH-->
+    <label class="switch">
+    <div class="round"><input name="onoff" id="onoff" type="checkbox">
+        <div class="back"><label for="onoff" class="but"><span class="on">0</span><span class="off">I</span></label></div>
+    </div>
+</label>
+    <!--MODE SWITCH-->
+
+    <div class="background-aurora"></div>
+
+    <div class="converter-container">
+        <div class="converter-card">
+            <h1 class="card-title">ThermoShift</h1>
+            
+            <div class="input-group">
+                <input type="number" id="temperature-input" class="temp-input" placeholder="Enter temperature...">
+                <div class="unit-selector">
+                    <button class="unit-btn active" data-unit="C">°C</button>
+                    <button class="unit-btn" data-unit="F">°F</button>
+                    <button class="unit-btn" data-unit="K">K</button>
+                </div>
+            </div>
+
+            <div class="results-group">
+                <div class="result-box">
+                    <h2 id="celsius-result">--</h2>
+                    <p>Celsius</p>
+                </div>
+                <div class="result-box">
+                    <h2 id="fahrenheit-result">--</h2>
+                    <p>Fahrenheit</p>
+                </div>
+                <div class="result-box">
+                    <h2 id="kelvin-result">--</h2>
+                    <p>Kelvin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+/* --- Custom Properties (Variables) --- */
+:root {
+    --bg-color: #111827;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --text-color: #F9FAFB;
+    --accent-color: #8B5CF6; /* Vibrant Purple */
+    --border-color: rgba(255, 255, 255, 0.1);
+    --font-main: 'Montserrat', sans-serif;
+}
+
+/* --- General & Reset Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Prevents scrollbars from aurora */
+}
+
+/* --- Animated Aurora Background --- */
+.background-aurora {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #8B5CF6, #EC4899, #3B82F6, #10B981);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+    filter: blur(100px);
+    opacity: 0.4;
+    z-index: -1;
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Main Converter Card --- */
+.converter-container {
+    width: 90%;
+    max-width: 500px;
+}
+
+.converter-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2.5rem;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.card-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+}
+
+/* --- Input and Unit Selection --- */
+.input-group {
+    display: flex;
+    align-items: center; /* <-- Add this line */
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.temp-input {
+    flex-grow: 1;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    font-family: var(--font-main);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.temp-input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+}
+
+/* Remove arrows from number input */
+.temp-input::-webkit-outer-spin-button,
+.temp-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+/* .temp-input[type=number] {
+    -moz-appearance: textfield;
+} */
+
+.unit-selector {
+    display: flex;
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+    padding: 0.25rem;
+}
+
+.unit-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.unit-btn.active {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+}
+
+/* --- Results Display --- */
+.results-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.result-box {
+    background: rgba(0,0,0,0.15);
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+}
+
+.result-box h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+    word-break: break-all; /* <-- Add this line */
+}
+
+.result-box p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/*<!--MODE SWITCH-->*/
+.switch input {
+  display: none
+}
+
+.on,.off {
+  position: absolute;
+  text-align: center;
+  text-shadow: inset 1px 1px 1px black;
+  width: 100%;
+}
+
+.on {
+  color: #fff;
+  top: 10px;
+  transition: all 0.1s;
+  font-family: sans-serif
+}
+
+.off {
+  color: #636161;
+  bottom: 5px;
+  transition: all 0.1s;
+  transform: scaleY(0.85);
+}
+
+.but {
+  background-color: #000;
+  border-radius: 400px 400px 400px 400px / 400px 400px 300px 300px;
+  border-bottom-width: 0px;
+  box-shadow: inset 8px 6px 5px -7px rgba(0,0,0,1)
+    ,inset -8px 6px 5px -7px rgba(0,0,0,1)
+    ,inset 0 -3px 2px -2px rgba(200,200,200,.5)
+    ,0 3px 3px -2px rgba(0,0,0,1)
+    ,inset 0 -230px 60px -200px rgba(255,255,255,.2)
+    ,inset 0 220px 40px -200px rgba(0,0,0,.3);
+  display: block;
+  font-size: 17px;
+  height: 60px;
+  position: relative;
+  transition: all 0.2s;
+  width: 40px;
+}
+
+.back {
+  background-color: #000;
+  background-image: -webkit-linear-gradient(0deg, transparent 30%, transparent 65%)
+    ,-webkit-linear-gradient(0deg, rgba(245, 245, 245, 0) 30%, rgba(150,150,150,.1) 50%, rgba(150,150,150,0) 70%);
+  border-radius: 115px;
+  box-sizing: border-box;
+  height: 85px;
+  padding: 4px 4px;
+  transition: all 0.2s;
+  width: 50px;
+}
+
+input:checked + .back .on,input:checked + .back .off {
+  text-shadow: inset 1px 1px 1px black;
+}
+
+input:checked + .back .on {
+  color: rgb(141, 141, 141);
+  top: 10px;
+  transform: scaleY(0.85);
+}
+
+input:checked + .back .off {
+  color: #fff;
+  bottom: 5px;
+  transform: scaleY(1);
+}
+
+input:checked + .back .but {
+  background: #232323;
+  background-image: -webkit-radial-gradient(55% 18%,circle closest-corner,rgba(0,0,0,.3) ,rgba(0,0,0,0));
+  border-radius: 410px 410px 410px 410px / 310px 310px 410px 410px;
+  box-shadow: inset 8px -4px 5px -7px rgba(0,0,0,1)
+    ,inset -8px -4px 5px -7px rgba(0,0,0,1)
+    , 0 -3px 8px -4px rgba(250,250,250,.4)
+    ,inset 0 3px 4px -2px rgba(10,10,10,1)
+    ,inset 0 280px 40px -200px rgba(0,0,0,.2)
+    ,inset 0 -200px 40px -200px rgba(180,180,180,.2);
+  margin-top: 20px;
+}
+
+input:checked + .back {
+  background-image: -webkit-linear-gradient(90deg, black 30%, transparent 65%)
+    ,-webkit-linear-gradient(180deg, rgba(250,250,250,0) 0%, rgba(250,250,250,.4) 50%, rgba(150,150,150,0) 100%);
+  box-shadow: 28px 28px 28px -28px rgba(0,0,0,.1)
+    ,-28px 28px 28px -22px rgba(0,0,0,.1)
+    ,0 30px 30px 0px rgba(0,0,0,.2)
+    ,inset 0 1px 2px 0 rgba(0,0,0,.6);
+  padding: 2px 4px;
+}
+
+.l,.r {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.round,#onoff,.back,.but,.on,.off {
+  user-select: none;
+}
+
+/*MODE SWITCH*/
+
+/* Positioning for the theme switch */
+.switch {
+    position: fixed;
+    top: 2.5rem;
+    right: 3rem;
+    z-index: 101; /* Ensures it's on top of other elements */
+}
+
+/* ===================
+   Light Mode Theme
+   =================== */
+body.light-mode {
+    --bg-color: #E2E8F0; /* Light Gray */
+    --card-bg: rgba(255, 255, 255, 0.6);
+    --text-color: #2D3748; /* Dark Slate */
+    --accent-color: #7C3AED; /* A different, deeper purple */
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .background-aurora {
+    /* A new gradient for light mode */
+    background: linear-gradient(45deg, #A78BFA, #F472B6, #60A5FA, #34D399);
+    opacity: 0.3;
+}
+
+body.light-mode .converter-card {
+    box-shadow: 0 8px 32px rgba(45, 55, 72, 0.1);
+}
+
+body.light-mode .unit-btn.active {
+    color: white; /* Ensure text is readable on the new accent color */
+}
+
+/*LIGHT MODE THEME*/
